@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template, request
 from EmotionDetection import emotion_detector
 
@@ -14,7 +13,13 @@ def render_index_page():
 def emo_detector():
     text_to_analyze = request.args.get('textToAnalyze')
 
+    if text_to_analyze is None or text_to_analyze.strip() == "":
+        return "Invalid text! Please try again!"
+
     response = emotion_detector(text_to_analyze)
+
+    if response is None:
+        return "Invalid text! Please try again!"
 
     anger = response['anger']
     disgust = response['disgust']
